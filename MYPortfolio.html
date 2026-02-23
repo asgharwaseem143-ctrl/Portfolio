@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waseem Asghar | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    scroll-behavior:smooth;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    position:fixed;
+    width:100%;
+    background:rgba(0,0,0,0.9);
+    z-index:1000;
+}
+
+header h2{
+    font-weight:800;
+}
+
+nav a{
+    color:#fff;
+    margin-left:25px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#f9b233;
+}
+
+section{
+    padding:120px 8%;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:100vh;
+    flex-wrap:wrap;
+}
+
+.hero-text h1{
+    font-size:48px;
+}
+
+.hero-text span{
+    color:#f9b233;
+}
+
+.hero-text p{
+    margin:20px 0;
+    color:#ccc;
+}
+
+.btn{
+    padding:12px 30px;
+    background:#f9b233;
+    border:none;
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* ===== PREMIUM HERO IMAGE EFFECT ===== */
+
+.hero-img{
+    perspective: 1000px;
+}
+
+.img-wrapper{
+    position: relative;
+    width: 350px;
+    height: 420px;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease;
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.img-wrapper img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:20px;
+    position: relative;
+    z-index:2;
+}
+
+.glow-ring{
+    position:absolute;
+    top:-10px;
+    left:-10px;
+    width:calc(100% + 20px);
+    height:calc(100% + 20px);
+    border-radius:25px;
+    background: linear-gradient(45deg,#f9b233,#ff0066,#00f2ff,#f9b233);
+    background-size:400%;
+    animation: animateBorder 6s linear infinite;
+    z-index:1;
+    filter: blur(20px);
+    opacity:0.7;
+}
+
+/* Floating */
+@keyframes floatImage{
+    0%{ transform: translateY(0px); }
+    50%{ transform: translateY(-15px); }
+    100%{ transform: translateY(0px); }
+}
+
+/* Animated gradient border */
+@keyframes animateBorder{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+.about{
+    display:flex;
+    gap:60px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:300px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(249,178,51,0.2);
+}
+
+.skills .skill{
+    margin:20px 0;
+}
+
+.skill-bar{
+    background:#222;
+    height:8px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.skill-progress{
+    height:100%;
+    width:0;
+    background:#f9b233;
+    transition:1.5s;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+}
+
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+    
+}
+/* ===== PROJECTS SECTION ===== */
+
+.projects, .certificates{
+    text-align:center;
+}
+
+.project-grid, .cert-grid{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:50px;
+}
+
+.project-card, .cert-card{
+    background:#111;
+    padding:30px;
+    width:300px;
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,0.2);
+    transition:0.4s ease;
+}
+
+.project-card:hover, .cert-card:hover{
+    transform:translateY(-10px);
+    border:1px solid #d4af37;
+}
+
+.project-card h3, .cert-card h3{
+    margin-bottom:15px;
+}
+
+.project-card p, .cert-card p{
+    color:#bbb;
+    margin-bottom:20px;
+}
+
+/* Luxury Button */
+
+.lux-btn{
+    display:inline-block;
+    padding:10px 25px;
+    border-radius:30px;
+    background:transparent;
+    border:1px solid #d4af37;
+    color:#d4af37;
+    text-decoration:none;
+    transition:0.3s ease;
+}
+
+.lux-btn:hover{
+    background:#d4af37;
+    color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>WASEEM</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+       <a href="#certificates">Certificates</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p>HELLO!</p>
+        <h1>I'm <span>Waseem Asghar</span></h1>
+        <h3>Full Stack Developer & Creative Designer</h3>
+        <p>I design modern brands and develop powerful digital solutions.</p>
+        <button class="btn">Hire Me</button>
+    </div>
+
+    <div class="hero-img">
+    <div class="img-wrapper">
+        <img src="profile.jpg" alt="Waseem Asghar">
+        <div class="glow-ring"></div>
+    </div>
+</div>
+
+<section class="about" id="about">
+    <img src="profile.jpg" alt="Waseem">
+    
+    <div>
+        <h2>About Me</h2>
+        <p>
+            I am a multi-skilled digital professional specializing in 
+            Logo Design, Web Design, PHP & Python Development, Content Writing, 
+            and Video Editing. I focus on creating modern, clean, and high-performing solutions 
+            for businesses and individuals.
+        </p>
+    </div>
+</section>
+
+<section id="certificates" class="certificates">
+    <h2>Certificates</h2>
+
+    <div class="cert-grid">
+
+        <div class="cert-card">
+            <h3> PHP Web Development Certification</h3>
+            <p>Waseem Asghar has successfully completed the PHP Web Development course.
+                The training covered core PHP programming,database integration,and practical project development,.</p>
+            <a href="Certificate of web.png" target="_blank" class="lux-btn">View Certificate</a>
+        </div>
+
+        <div class="cert-card">
+            <h3>Google Certificate</h3>
+            <p> Those who earn the Google AI Essentials Certificate have completed.
+                 They are competent in using AI tools responsibly and improving productivity across their workflow.</p>
+            <a href="Google Certificate of waseem Asghar.pdf" target="_blank" class="lux-btn">View Certificate</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="skills" id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skill">
+        <p>PHP</p>
+        <div class="skill-bar">
+            <div class="skill-progress" data-width="90%"></div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <p>Python</p>
+        <div class="skill-bar">
+            <div class="skill-progress" data-width="85%"></div>
+        </div>
+    </div>
+    <div class="skill">
+        <p>Content Writer </p>
+        <div class="skill-bar">
+            <div class="skill-progress" data-width="95%"></div>
+        </div>
+    </div>
+    <div class="skill">
+        <p>HTML & CSS/javascript </p>
+        <div class="skill-bar">
+            <div class="skill-progress" data-width="95%"></div>
+        </div>
+    </div>
+
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: asgharwaseem143@gmail.com</p>
+    <p>P#:   +923273293952 </p>
+</section>
+
+<footer>
+    <p>© 2026 Waseem Asghar. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// 3D Mouse Tilt Effect
+const wrapper = document.querySelector(".img-wrapper");
+
+wrapper.addEventListener("mousemove", (e) => {
+    const rect = wrapper.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = -(y - centerY) / 20;
+    const rotateY = (x - centerX) / 20;
+
+    wrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+wrapper.addEventListener("mouseleave", () => {
+    wrapper.style.transform = "rotateX(0) rotateY(0)";
+});
+
+// Skill animation
+const skills = document.querySelectorAll('.skill-progress');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight / 1.2;
+
+    skills.forEach(skill => {
+        const top = skill.getBoundingClientRect().top;
+        if(top < trigger){
+            skill.style.width = skill.getAttribute('data-width');
+        }
+    });
+});
+window.addEventListener("load", function(){
+    document.querySelector(".lux-wrapper").style.opacity = "1";
+});
+</script>
+</body>
+</html>
